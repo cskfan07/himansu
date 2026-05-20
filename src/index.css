@@ -1,0 +1,120 @@
+:root {
+  --bg: #0d1117;
+  --surface: #151b23;
+  --surface-strong: #1d2632;
+  --text-h: #f7fafc;
+  --text: #d5dde8;
+  --muted: #93a4b8;
+  --border: rgba(148, 163, 184, 0.18);
+  --accent: #38bdf8;
+  --accent-strong: #f59e0b;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.35);
+  --font-body:
+    "Aptos", "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-heading:
+    "Trebuchet MS", "Aptos Display", "Segoe UI", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-accent:
+    "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
+  font-family:
+    var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.18), transparent 32rem),
+    radial-gradient(circle at 88% 10%, rgba(245, 158, 11, 0.12), transparent 28rem),
+    linear-gradient(180deg, rgba(21, 27, 35, 0.9), rgba(13, 17, 23, 0) 520px),
+    var(--bg);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 0, 122, 0.26), transparent 24rem),
+    radial-gradient(circle at 72% 18%, rgba(0, 229, 255, 0.24), transparent 25rem),
+    radial-gradient(circle at 42% 78%, rgba(47, 255, 106, 0.18), transparent 22rem),
+    radial-gradient(circle at 88% 74%, rgba(255, 183, 0, 0.2), transparent 20rem);
+  filter: blur(28px) saturate(1.35);
+  animation: rgbFlow 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes rgbFlow {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1);
+    filter: blur(28px) saturate(1.25) hue-rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(10deg) scale(1.08);
+    filter: blur(34px) saturate(1.55) hue-rotate(40deg);
+  }
+
+  100% {
+    transform: translate3d(-2%, 5%, 0) rotate(-8deg) scale(1.12);
+    filter: blur(30px) saturate(1.35) hue-rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.22);
+}
